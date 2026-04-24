@@ -1,0 +1,39 @@
+#include <stdio.h>
+
+int main() {
+    
+    char nome[50];
+    float nota1, nota2, media;
+
+    
+    printf("\033[1;34mDigite o nome do aluno\033[0m: ");
+    fgets(nome, 50, stdin); 
+
+    
+    printf("\033[1;34mDigite a primeira nota\033[0m: ");
+    scanf("%f", &nota1);
+    printf("\033[1;34mDigite a segunda nota\033[0m: ");
+    scanf("%f", &nota2);
+
+    
+    media = (nota1 + nota2) / 2;
+
+    
+    printf("\n--- Resultado Final ---\n");
+    printf("Aluno: %s", nome);
+    printf("Média: %.2f\n", media);
+    printf("Status: ");
+
+    
+    if (media >= 7.0) {
+        printf("\033[1;32mAprovado\033[0m: ");
+    } 
+    else if (media >= 5.0 && media < 7.0) {
+        printf("\033[1;33mRecuperação\033[0m: ");
+    } 
+    else {
+        printf("\033[1;31mReprovado\033[0m: ");
+    }
+
+    return 0;
+}
